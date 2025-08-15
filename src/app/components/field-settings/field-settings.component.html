@@ -1,5 +1,50 @@
-<p
+<div
   class="p-4 bg-white rounded-lg h-[calc(100vh-150px)] overflow-y-auto border border-gray-200 shadow"
 >
-  Settings
-</p>
+  @if(formService.selectedField(); as selectedField) {
+  <h3 class="text-xl font-medium mb-4">Field Settings</h3>
+  <div class="flex flex-col gap-6">
+    @for(setting of fieldSettings(); track setting.key) { @switch (setting.type)
+    { @case('text') {
+    <div class="flex flex-col">
+      <label class="text-sm font-medium">{{ setting.label }}</label>
+      <input
+        matInput
+        type="text"
+        [ngModel]="fieldValues()[setting.key]"
+        (ngModelChange)="
+          updateFieldSetting(selectedField.id, setting.key, $event)
+        "
+        class="mt-1 p-2 border border-gray-300 rounded"
+      />
+    </div>
+    } @case('checkbox') {
+    <div class="flex items-center">
+      <mat-checkbox
+        [ngModel]="fieldValues()[setting.key]"
+        (ngModelChange)="
+          updateFieldSetting(selectedField.id, setting.key, $event)
+        "
+        class="mr-2"
+      />
+      <label class="text-sm">{{ setting.label }}</label>
+    </div>
+    } @case('select') {
+    <div class="flex flex-col">
+      <label class="text-sm font-medium">{{ setting.label }}</label>
+      <select
+        [ngModel]="fieldValues()[setting.key]"
+        (ngModelChange)="
+          updateFieldSetting(selectedField.id, setting.key, $event)
+        "
+        class="mt-1 p-2 border border-gray-300 rounded"
+      >
+        @for(option of setting.options; track option) {
+        <option [value]="option.value">{{ option.label }}</option>
+        }
+      </select>
+    </div>
+    } } }
+  </div>
+  }
+</div>
